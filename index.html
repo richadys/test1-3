@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Universal back button styling */
+        .back-btn {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            padding: 8px 14px;
+            background: #ffc107;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            z-index: 1000;
+            font-weight: bold;
+        }
+        .back-btn:hover { background: #e0a800; }
+    </style>
+</head>
+<body class="splash-screen">
+
+<!-- Universal Back Button -->
+<button class="back-btn" id="universal-back-btn">← Back</button>
+
+<div class="logo-box">
+    <img src="logo.png" alt="Website Logo" class="logo-img">
+    <h1>Welcome to Bus Finder</h1>
+    <div class="loading-dots">
+        <span></span><span></span><span></span>
+    </div>
+</div>
+
+<div class="owner-options">
+    <h2>Are you a Bus Owner or Transport Company?</h2>
+    <div class="owner-buttons">
+        <a href="advertise.html" class="btn-advertise">Advertise Your Bus</a>
+        <a href="login.html" class="btn-find">Find a Bus</a>
+    </div>
+</div>
+
+<script>
+    // Universal back button logic
+    const backBtn = document.getElementById('universal-back-btn');
+    backBtn.addEventListener('click', () => {
+        if (document.referrer && !document.referrer.includes('welcome.html')) {
+            window.history.back();
+        } else {
+            window.location.href = 'home.html'; // fallback
+        }
+    });
+
+    // Auto-redirect to login after 10 seconds
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 10000); 
+</script>
+
+</body>
+</html>

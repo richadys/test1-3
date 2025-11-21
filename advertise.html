@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advertise Your Bus</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Simple back button styling */
+        .back-btn {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            padding: 8px 14px;
+            background: #ffc107;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            z-index: 1000;
+            font-weight: bold;
+        }
+        .back-btn:hover { background: #e0a800; }
+        #owner-notifications p { 
+            background: #d1ecf1; 
+            padding: 6px; 
+            border-radius: 4px; 
+            margin: 4px 0; 
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body class="login-bg">
+
+<!-- Universal Back Button -->
+<button class="back-btn" id="universal-back-btn">← Back</button>
+
+<div class="login-box">
+    <h2>Advertise Your Bus</h2>
+    <p>Fill out the form below to list your bus on Bus Finder.</p>
+
+    <input type="text" id="ownerName" placeholder="Company / Owner Name" readonly>
+    <input type="text" id="busName" placeholder="Bus Name">
+    <input type="text" id="route" placeholder="Route (e.g., Accra → Kumasi)">
+    <input type="text" id="price" placeholder="Price (GHC)">
+    <input type="tel" id="contact" placeholder="Contact Number">
+
+    <button onclick="submitBus()">Submit Bus</button>
+    <p id="owner-msg"></p>
+
+    <h3>New Bookings:</h3>
+    <div id="owner-notifications"></div>
+</div>
+
+<script>
+    // Fill owner name with logged-in user
+    const ownerNameInput = document.getElementById("ownerName");
+    ownerNameInput.value = localStorage.getItem("userName") || "";
+
+    // Back button functionality
+    const backBtn = document.getElementById('universal-back-btn');
+    backBtn.addEventListener('click', () => {
+        if (document.referrer) {
+            window.history.back(); // go back if possible
+        } else {
+            window.location.href = 'home.html'; // fallback
+        }
+    });
+
+    // Show owner notifications in-page
+    function showOwnerNotifications() {
+        let notifDiv = document.getElementById("owner-notifications");
+        if(!notifDiv) return;
+
+        let ownerNameStored = localStorage.getItem("userName") || "";
+        let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+        let ownerBookings = bookings.filter(b => b.owner === ownerNameStored);
+
+        ownerBookings.forEach(b => {
+            let p = document.createElement("p");
+            p.innerText = `New booking for ${b.busName} by ${b.user} on ${b.date}`;
+            notifDiv.appendChild(p);
+        });
+
+        // Remove shown bookings from storage
+        localStorage.setItem("bookings", JSON.stringify(bookings.filter(b => b.owner !== ownerNameStored)));
+    }
+
+    showOwnerNotifications();
+
+    // Submit bus function
+    function submitBus() {
+        const ownerName = ownerNameInput.value.trim();
+        const busName = document.getElementById("busName").value.trim();
+        const route = document.getElementById("route").value.trim();
+        const price = document.getElementById("price").value.trim();
+        const contact = document.getElementById("contact").value.trim();
+
+        if(!ownerName || !busName || !route || !price || !contact) {
+            document.getElementById("owner-msg").innerText = "Please fill all fields";
+            return;
+        }
+
+        let buses = JSON.parse(localStorage.getItem("buses")) || [];
+
+        // Prevent duplicate bus names
+        if (buses.some(b => b.name === busName)) {
+            document.getElementById("owner-msg").innerText = "A bus with this name already exists!";
+            return;
+        }
+
+        buses.push({ 
+            name: busName, 
+            route: route, 
+            price: parseFloat(price), 
+            currency: "GHC", 
+            owner: ownerName, 
+            contact 
+        });
+        localStorage.setItem("buses", JSON.stringify(buses));
+
+        document.getElementById("owner-msg").innerText = "Bus successfully listed!";
+        setTimeout(() => { window.location.href = "home.html"; }, 2000);
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Bus Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Universal back button styling */
+        .back-btn {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            padding: 8px 14px;
+            background: #ffc107;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            z-index: 1000;
+            font-weight: bold;
+        }
+        .back-btn:hover { background: #e0a800; }
+    </style>
+</head>
+<body class="login-bg">
+
+<!-- Universal Back Button -->
+<button class="back-btn" id="universal-back-btn">← Back</button>
+
+<script>
+    // Universal Back Button Logic
+    const backBtn = document.getElementById('universal-back-btn');
+    backBtn.addEventListener('click', () => {
+        if (document.referrer && !document.referrer.includes('login.html')) {
+            window.history.back();
+        } else {
+            window.location.href = 'home.html'; // fallback
+        }
+    });
+
+    // Auto-login if account already saved
+    if(localStorage.getItem("userName") && localStorage.getItem("userPassword")){
+        window.location.href = "home.html";
+    }
+
+    // Tab switching
+    function showCreate() {
+        document.getElementById("create-box").style.display = "block";
+        document.getElementById("login-box").style.display = "none";
+    }
+    function showLogin() {
+        document.getElementById("create-box").style.display = "none";
+        document.getElementById("login-box").style.display = "block";
+    }
+</script>
+
+<div class="login-box">
+    <h2>Welcome to Bus Finder</h2>
+    <p>Create an account or login</p>
+
+    <div class="tabs">
+        <button onclick="showCreate()">Create Account</button>
+        <button onclick="showLogin()">Login</button>
+    </div>
+
+    <!-- CREATE ACCOUNT -->
+    <div id="create-box">
+        <input type="text" id="newName" placeholder="Enter Full Name">
+        <input type="password" id="newPassword" placeholder="Create Password">
+
+        <button onclick="createAccount()">Create Account</button>
+        <p id="create-msg"></p>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="login-box" style="display:none;">
+        <input type="text" id="loginName" placeholder="Enter Name">
+        <input type="password" id="loginPassword" placeholder="Enter Password">
+
+        <button onclick="login()">Login</button>
+        <p id="login-msg"></p>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

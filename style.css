@@ -1,0 +1,401 @@
+/* =========================
+   Global Reset & Fonts
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+}
+html, body {
+    height: 100%;
+    background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
+    color: #0b1a2b;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================
+   Splash Screen
+========================= */
+.splash-screen {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, #0059ff, #2b9bff);
+    color: white;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.logo-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: scaleUp 2s ease-in-out;
+}
+
+.logo-img {
+    width: 180px;
+    height: auto;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.logo-box h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+@keyframes scaleUp {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { transform: scale(1.05); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* =========================
+   Login Page
+========================= */
+.login-bg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#0059ff 0%, #2b9bff 100%);
+    padding: 24px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 360px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(16,36,55,0.06);
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    background: #0059ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tabs button {
+    width: 48%;
+    padding: 10px;
+    border: none;
+    background: #eee;
+    cursor: pointer;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   Top Bar
+========================= */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: linear-gradient(90deg,#0059ff,#2b9bff);
+    color: white;
+}
+
+.brand h1 { margin:0; font-size:20px; }
+.brand .sub { font-size:12px; opacity:0.95; display:block; margin-top:2px; }
+.nav-actions { display:flex; gap:12px; align-items:center; }
+
+.logout-btn {
+    background: white;
+    color: #0059ff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* =========================
+   Containers & Controls
+========================= */
+.container { padding: 18px; max-width: 1100px; margin: 0 auto; }
+
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.controls input, .controls select {
+    flex:1;
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid #d7e2f7;
+    font-size: 15px;
+}
+
+/* =========================
+   Bus List
+========================= */
+.bus-list {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    padding-bottom: 20px;
+}
+
+.bus-card {
+    background: white;
+    padding: 14px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(16,36,55,0.06);
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+.bus-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(16,36,55,0.10);
+}
+
+.bus-card h2 { margin:0 0 6px 0; font-size:18px; color:#07203a; }
+.bus-card p { margin:6px 0; color:#4a5a6b; font-size:14px; }
+.detail-row { display:flex; justify-content:space-between; gap:8px; align-items:center; margin-top:8px; }
+.bus-meta { font-size:13px; color:#6b7b8b; }
+
+.card-actions {
+    margin-top:12px;
+    display:flex;
+    gap:8px;
+}
+.btn.full { flex:1; text-align:center; }
+.btn.ghost { background: transparent; color:#0059ff; border:1px solid #cbdfff; }
+
+/* =========================
+   Buttons
+========================= */
+button, .btn {
+    display:inline-block;
+    border:0;
+    padding:10px 14px;
+    border-radius:8px;
+    background:#0059ff;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+button.small, .btn.small { padding:6px 8px; font-size:14px; border-radius:6px; }
+.linkish { background:transparent; color:rgba(255,255,255,0.95); text-decoration:underline; cursor:pointer; }
+
+/* =========================
+   Modal
+========================= */
+.modal-hidden {
+    display:none;
+    position: fixed;
+    inset:0;
+    justify-content:center;
+    align-items:center;
+    background: rgba(0,0,0,0.45);
+}
+.modal-panel {
+    width: 92%;
+    max-width: 420px;
+    background:white;
+    padding:16px;
+    border-radius:12px;
+    box-shadow: 0 18px 40px rgba(10,24,40,0.2);
+}
+.modal-actions {
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* =========================
+   Owner Options
+========================= */
+.owner-options {
+    margin-top: 40px;
+    text-align: center;
+}
+.owner-options h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+.owner-buttons a {
+    display: inline-block;
+    padding: 12px 22px;
+    margin: 8px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.btn-advertise { background-color: #28a745; color:white; }
+.btn-advertise:hover { background-color: #218838; }
+.btn-find { background-color: #ffc107; color:white; }
+.btn-find:hover { background-color: #e0a800; }
+
+/* =========================
+   Splash & Loading
+========================= */
+.loading-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+.loading-dots span {
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    background: white;
+    border-radius: 50%;
+    animation: bounce 1.2s infinite ease-in-out;
+}
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* =========================
+   Responsive
+========================= */
+
+.back-btn {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    background: #ffc107;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: all 0.2s ease;
+}
+.back-btn:hover {
+    background: #e0a800;
+}
+/* ===== Small Screen / Mobile Styles ===== */
+@media only screen and (max-width: 600px) {
+
+    /* Header / Topbar */
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 12px;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .topbar-buttons {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .topbar-buttons button {
+        width: 100%;
+        padding: 8px 0;
+        font-size: 14px;
+    }
+
+    /* Bus cards */
+    .bus-card {
+        padding: 10px;
+        margin: 8px 0;
+    }
+
+    .bus-card h2 {
+        font-size: 18px;
+    }
+
+    .bus-card p {
+        font-size: 14px;
+        margin: 4px 0;
+    }
+
+    .bus-card button {
+        width: 100%;
+        font-size: 14px;
+        padding: 8px 0;
+    }
+
+    /* Booking cards */
+    .booking-card {
+        padding: 10px;
+        margin: 8px 0;
+    }
+
+    .booking-card h3 {
+        font-size: 16px;
+    }
+
+    .booking-card p {
+        font-size: 13px;
+        margin: 3px 0;
+    }
+
+    .cancel-btn {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    /* Universal Back Button */
+    .back-btn {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+
+    /* Advertise form inputs */
+    .login-box input {
+        font-size: 14px;
+        padding: 8px;
+        margin: 6px 0;
+    }
+
+    .login-box button {
+        font-size: 14px;
+        padding: 8px 0;
+        width: 100%;
+    }
+
+    /* Optional: messages */
+    #owner-msg,
+    #msg {
+        font-size: 13px;
+        margin-top: 6px;
+    }
+}

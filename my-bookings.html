@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Universal back button styling */
+        .back-btn {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            padding: 8px 14px;
+            background: #ffc107;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            z-index: 1000;
+            font-weight: bold;
+        }
+        .back-btn:hover { background: #e0a800; }
+
+        .booking-list {
+            margin: 20px;
+        }
+
+        .booking-card {
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 10px 0;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+            background-color: #f8f9fa;
+            position: relative;
+        }
+
+        .cancel-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+        }
+
+        .cancel-btn:hover { background-color: #c82333; }
+    </style>
+</head>
+<body>
+
+<!-- Universal Back Button -->
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+<header class="topbar">
+    <h1>My Bookings</h1>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<section class="booking-list" id="booking-list">
+    <!-- Bookings will be loaded here -->
+</section>
+
+<script src="app.js"></script>
+<script>
+    const userName = localStorage.getItem("userName");
+    if(!userName){
+        window.location.href = "login.html";
+    }
+
+    // Go back function
+    function goBack() {
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.href = 'home.html';
+        }
+    }
+
+    // Load bookings for current user
+    function loadBookings() {
+        const bookingList = document.getElementById("booking-list");
+        bookingList.innerHTML = "";
+
+        let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+        const userBookings = bookings.filter(b => b.user === userName);
+
+        if(userBookings.length === 0){
+            bookingList.innerHTML = "<p>You have no bookings yet.</p>";
+            return;
+        }
+
+        userBookings.forEach((b, index) => {
+            const card = document.createElement("div");
+            card.classList.add("booking-card");
+            card.innerHTML = `
+                <h3>${b.busName}</h3>
+                <p><strong>Owner:</strong> ${b.owner}</p>
+                <p><strong>Route:</strong> ${b.route || "N/A"}</p>
+                <p><strong>Price:</strong> ${b.price || "N/A"} ${b.currency || ""}</p>
+                <p><strong>Date:</strong> ${b.date}</p>
+                <button class="cancel-btn">Cancel</button>
+            `;
+            bookingList.appendChild(card);
+
+            // Add cancel functionality
+            card.querySelector(".cancel-btn").addEventListener("click", () => {
+                if(confirm(`Are you sure you want to cancel booking for ${b.busName}?`)){
+                    // Remove booking from localStorage
+                    bookings = bookings.filter((booking, i) => !(booking.user === userName && booking.busName === b.busName && booking.date === b.date));
+                    localStorage.setItem("bookings", JSON.stringify(bookings));
+                    loadBookings(); // reload the list
+                }
+            });
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', loadBookings);
+</script>
+
+</body>
+</html>
+

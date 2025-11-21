@@ -1,0 +1,32 @@
+[
+    {
+        "name": "VIP Express",
+        "route": "Accra → Kumasi",
+        "price": "120 GHC",
+        "owner": "Kofi Transport"
+    },
+    {
+        "name": "City Connect",
+        "route": "Accra → Cape Coast",
+        "price": "80 GHC",
+        "owner": "Ama Ventures"
+    },
+    {
+        "name": "STC Deluxe",
+        "route": "Accra → Tamale",
+        "price": "300 GHC",
+        "owner": "STC Ghana"
+    },
+    {
+        "name": "STC Premium",
+        "route": "Accra → Tamale",
+        "price": "300 GHC",
+        "owner": "STC Ghana"
+    },
+    {
+        "name": "City Shuttle",
+        "route": "Accra → Cape Coast",
+        "price": "80 GHC",
+        "owner": "Ama Ventures"
+    }
+]
